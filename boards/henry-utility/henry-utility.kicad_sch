@@ -4,6 +4,12 @@
 	(generator_version "10.0")
 	(uuid "c95608b2-7c74-4dc6-9883-1bc5663c8ab6")
 	(paper "A4")
+	(title_block
+		(title "HEN00 - Henry Utility Board")
+		(date "2026-12-16")
+		(rev "00a")
+		(company "Cartheur Research")
+	)
 	(lib_symbols
 		(symbol "volxx-01c-eagle-import:+5V"
 			(power global)
@@ -5681,7 +5687,7 @@
 			(uuid "1affc9c3-ee39-475f-9192-4b07c5021327")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "J1")
 					(unit 1)
@@ -5825,7 +5831,7 @@
 			(uuid "e7aaa6bb-cc78-4a36-bd8f-266185467f8a")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "J5")
 					(unit 1)
@@ -5903,7 +5909,7 @@
 			(uuid "ed0c81f9-719d-422b-9563-62316ddf6558")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "#NetPort1")
 					(unit 1)
@@ -5992,7 +5998,7 @@
 			(uuid "6525ff49-2fb3-4606-8792-f1eed08c0210")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "#NetPort20")
 					(unit 1)
@@ -6081,7 +6087,7 @@
 			(uuid "3fb1d714-e62f-43ba-b758-9f435ae3de6e")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "#NetPort3")
 					(unit 1)
@@ -6159,7 +6165,7 @@
 			(uuid "4127f2de-3c56-47d2-88b5-c692e3ec2068")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "#NetPort2")
 					(unit 1)
@@ -6303,7 +6309,7 @@
 			(uuid "9ae0b2fb-ed9d-44ee-ac72-caea3aada43b")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "J3")
 					(unit 1)
@@ -6505,7 +6511,7 @@
 			(uuid "c3ad0236-5d57-410c-b94d-6a494390222e")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "J2")
 					(unit 1)
@@ -6707,7 +6713,7 @@
 			(uuid "15b049d1-ead0-4da6-b2a8-aebc76ac9a58")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "J4")
 					(unit 1)
@@ -6796,7 +6802,7 @@
 			(uuid "22e506e9-d732-4431-b9a6-ea6e914b82e0")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "#NetPort5")
 					(unit 1)
@@ -6885,10 +6891,56 @@
 			(uuid "f79a5877-f93d-4bc9-a206-89fb5964e54d")
 		)
 		(instances
-			(project "volxx-01c"
+			(project "henry-utility"
 				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
 					(reference "#NetPort12")
 					(unit 1)
+				)
+			)
+		)
+	)
+	(sheet
+		(at 49.53 148.59)
+		(size 63.5 29.21)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(dnp no)
+		(fields_autoplaced yes)
+		(stroke
+			(width 0.1524)
+			(type solid)
+		)
+		(fill
+			(color 0 0 0 0)
+		)
+		(uuid "79c21c79-509d-4ed2-99a9-c1249f7b3c22")
+		(property "Sheetname" "Power-Driver"
+			(at 49.53 147.8784 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left bottom)
+			)
+		)
+		(property "Sheetfile" "power-driver.kicad_sch"
+			(at 49.53 178.3846 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left top)
+			)
+		)
+		(instances
+			(project "henry-utility"
+				(path "/4b582058-5e68-441a-9263-8f1ed3b61684"
+					(page "2")
 				)
 			)
 		)

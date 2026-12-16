@@ -16,8 +16,8 @@ NTC-equipped battery arrangement.
 | ---: | --- | --- | --- | --- |
 | 1 | U1 | Texas Instruments `BQ24074RGT` | 1-cell LiPo charger and power-path manager | Baseline selected |
 | 1 | U2 | Texas Instruments `TPS63031DSK` | Fixed 3.3 V buck-boost regulator | Baseline selected |
-| 2 | U20, U21 | Texas Instruments `SN74AVC4T245PWR` | 1.8 V-to-3.3 V direction-controlled translators | Baseline selected |
-| 1 | U10 | Toshiba `TB6612FNG,EL` | Dual motor bridge | Baseline selected |
+| 2 | U3, U4 | Texas Instruments `SN74AVC4T245PWR` | 1.8 V-to-3.3 V direction-controlled translators | Baseline selected |
+| 1 | U5 | Toshiba `TB6612FNG,EL` | Dual motor bridge | Baseline selected |
 
 The exact package suffix must be checked against the KiCad footprint and
 assembly process before purchasing.  The reference data sheets are indexed in
@@ -68,9 +68,9 @@ assembly process before purchasing.  The reference data sheets are indexed in
 | ---: | --- | --- | --- |
 | 1 | F1 | Charge-input fuse or eFuse | Confirm physical 5 V input and its available current. |
 | 1 | D1 | Charge-input TVS | Confirm connector/cable and transient environment. |
-| 1 | U3 | Reverse-current blocking from `V3P3_LOCAL` to `V3P3_J1` | Define whether another 3.3 V source can ever drive J1 pin 3. |
-| 1 | U4 | `SYS_RAW` to 5 V boost converter | Measure the maximum VOL01 `V5P0` demand, including startup. |
-| 1 | U5 | 5 V source mux / reverse-current block | Ensure charge input cannot be back-powered in battery operation. |
+| 1 | 3.3 V reverse-current block | From `V3P3_LOCAL` to `V3P3_J1` | Define whether another 3.3 V source can ever drive J1 pin 3. |
+| 1 | 5 V boost converter | `SYS_RAW` to 5 V | Measure the maximum VOL01 `V5P0` demand, including startup. |
+| 1 | 5 V source mux / reverse-current block | Isolate charge input and 5 V output | Ensure charge input cannot be back-powered in battery operation. |
 | 1 | F2 | Motor-branch fuse or resettable protection | Measure combined motor stall and cell pulse-current capability. |
 | 1 | Q1 | `BAT+` to `VMOTOR` load switch / MOSFET stage | Select after F2 and measured motor inrush are known. |
 
@@ -85,3 +85,35 @@ assembly process before purchasing.  The reference data sheets are indexed in
 4. Select U3–U5, F1–F2, Q1, L1 current rating, and C14 voltage/ripple rating.
 5. Add manufacturer/orderable part numbers, package footprints, and approved
    alternates to the KiCad symbols, then export the assembly BOM from KiCad.
+
+## Minimum population — battery-powered motor board
+
+This is the minimum functional population for a Henry board that charges a
+1-cell LiPo, generates 3.3 V, supplies VOL01/VOL00 through J1, and operates
+both motors.  It is deliberately more complete than a bare bench-power bring-up.
+
+| Population | References / function | Requirement |
+| --- | --- | --- |
+| **Mandatory** | J1, J2, J3, J4 | The baseboard/power interface, NTC-equipped battery connector, and both on-board motor headers. |
+| **Mandatory** | U1, C1–C3, R1–R5 | BQ24074 charger and its input, battery, output, charge-current, input-limit, termination, timer, and `EN2` network. |
+| **Mandatory** | U2, L1, C4–C7 | 3.3 V buck-boost converter and every data-sheet-required external part. |
+| **Mandatory function; selected part pending** | 3.3 V reverse-current block | `V3P3_LOCAL` to `V3P3_J1`; must be fitted unless review proves J1 pin 3 can never be back-driven. A 0 Ohm link is not the default production choice. |
+| **Mandatory function; selected parts pending** | 5 V boost and source-mux block | Must provide battery-mode `V5P0` and prevent back-powering `CHG_IN`. The component choices wait on measured VOL01 5 V demand. |
+| **Mandatory function; selected parts pending** | F1, D1 | Input over-current/transient protection for the actual external 5 V connection. |
+| **Mandatory function; selected parts pending** | F2, Q1 | Protected/switched `BAT+` to `VMOTOR` path, rated from measured combined motor stall and cell capability. |
+| **Mandatory** | U5, C10–C13, R10–R16 | TB6612FNG, its logic/motor decoupling, direction/standby safe-state pull-downs, and fixed PWM option links. |
+| **Mandatory** | U3, U4, C20–C23, R20–R26 | Both level translators, their decoupling, output-disable pull-up, and controller-side safe-state pull-downs. |
+| **Mandatory** | `TP_V5P0`, `TP_V1P8`, `TP_V3P3`, `TP_GND`, `TP_BAT`, `TP_VMOTOR`, `TP_VMOTOR_EN` | Board validation and safe commissioning test access. |
+
+No component whose selection is still pending may be omitted from a production
+board. “Pending” means its electrical role is mandatory but the exact rated
+part cannot responsibly be chosen before the listed measurements.
+
+## Optional and DNP population
+
+| References / function | Population status | Rationale |
+| --- | --- | --- |
+| C14, 100 uF low-ESR motor bulk capacitor | **DNP initially; reserve footprint is mandatory** | Populate only if motor-transient measurement shows C12/C13 are inadequate. |
+| R6, R7 and CHG/PGOOD LEDs | **Optional** | Charging/status indication is useful for bench work but not required for runtime. Keep labelled test pads for `CHG_N` and `PGOOD_N`. |
+| Unused U4 translator bank | **Do not populate signals** | Keep the IC fitted because its first bank controls `STBY`; mark the unused channel pins no-connect in KiCad. |
+| External LEDs, switch, enclosure connector, and other UI parts | **Out of scope / optional** | They are not part of the minimum LiPo, power, level-shifting, and motor-control design. |

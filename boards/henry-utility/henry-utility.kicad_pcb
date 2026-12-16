@@ -97,7 +97,7 @@
 		(at 135.9281 87.9856)
 		(descr "Manufacturer_Name: SAMTEC Manufacturer_Part_Number: SSQ-106-23-G-D Description: 12 Position, .100\" Tiger Buy&trade; Socket Strip, Square Tail")
 		(property "Reference" "J3"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(hide yes)
@@ -110,7 +110,7 @@
 			)
 		)
 		(property "Value" "SSQ-106-23-G-D"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -123,7 +123,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -136,7 +136,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -792,7 +792,7 @@
 		(at 140.7795 89.2556)
 		(descr "MF: Samtec Description:                                                       4 Position Receptacle Connector 0.100 (2.54mm) Through Hole, Right Angle Gold                                               Package: None Price: None SnapEDA_Link: https://www.snapeda.com/parts/SSQ-102-23-G-D/Samtec/view-part/?ref=snap MP: SSQ-102-23-G-D Availability: In Stock Check_prices: https://www.snapeda.com/parts/SSQ-102-23-G-D/Samtec/view-part/?ref=eda")
 		(property "Reference" "J1"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(hide yes)
@@ -805,7 +805,7 @@
 			)
 		)
 		(property "Value" "SSQ-102-23-G-D"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -818,7 +818,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -831,7 +831,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -1030,7 +1030,7 @@
 		(at 132.6515 121.7676 180)
 		(descr "Manufacturer_Name: SAMTEC Manufacturer_Part_Number: SSQ-106-23-G-D Description: 12 Position, .100\" Tiger Buy&trade; Socket Strip, Square Tail")
 		(property "Reference" "J5"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(hide yes)
@@ -1043,7 +1043,7 @@
 			)
 		)
 		(property "Value" "SSQ-106-23-G-D"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -1056,7 +1056,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -1069,7 +1069,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -2558,7 +2558,7 @@
 		(at 173.5451 87.9856)
 		(descr "Mouser Part Number: 200-SSQ11223GD Mouser Price/Stock: https://www.mouser.co.uk/ProductDetail/Samtec/SSQ-112-23-G-D?qs=rU5fayqh%252BE1mQGaFc0bJUg%3D%3D Manufacturer_Name: SAMTEC Manufacturer_Part_Number: SSQ-112-23-G-D Description: 24 Position, .100\" Tiger Buy&trade; Socket Strip, Square Tail")
 		(property "Reference" "J2"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.SilkS")
 			(hide yes)
@@ -2571,7 +2571,7 @@
 			)
 		)
 		(property "Value" "SSQ-112-23-G-D"
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -2584,7 +2584,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -2597,7 +2597,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 0 0 -0)
+			(at 0 0 0)
 			(unlocked yes)
 			(layer "B.Fab")
 			(hide yes)
@@ -3510,7 +3510,7 @@
 			(justify left top)
 		)
 	)
-	(gr_text "HENRY-UTILITY Rev A"
+	(gr_text "HEN00-00a"
 		(at 129.4971 117.9866 90)
 		(layer "F.SilkS")
 		(uuid "6dddf40d-ebb2-4d52-8ed2-8e27098c75db")

@@ -39,6 +39,13 @@ layout roles and provisional KiCad net classes for the power and motor paths.
 [BOM.md](BOM.md) is the procurement-planning bill of materials.  It deliberately
 keeps the current-dependent power and motor-protection selections unapproved.
 
+[POWER_DRIVER_LABELS.md](POWER_DRIVER_LABELS.md) maps every U1–U5 pin to its
+KiCad label and identifies the labels that must cross the Power-Driver sheet
+boundary.
+
+[MANDATORY_BOM.csv](MANDATORY_BOM.csv) is the single machine-readable
+mandatory-population BOM. It excludes all optional and DNP items.
+
 This imported baseboard is not a Henry fabrication release.  Do not generate
 Gerbers, order boards, or change source provenance until the schematic has
 been reviewed in KiCad and its ERC/DRC evidence recorded.
