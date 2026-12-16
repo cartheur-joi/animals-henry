@@ -1,0 +1,4 @@
+# KiCad local/session material; not design source.
+*.kicad_prl
+*-backups/
+.history/

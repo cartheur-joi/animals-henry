@@ -1,0 +1,4 @@
+(sym_lib_table
+	(version 7)
+	(lib (name "volxx-01c-eagle-import") (type "KiCad") (uri "${KIPRJMOD}/volxx-01c-eagle-import.kicad_sym") (options "") (descr ""))
+)
