@@ -30,6 +30,15 @@ The first capture contract is [POWER_AND_MOTOR_DESIGN.md](POWER_AND_MOTOR_DESIGN
 It uses the available 5.0 V VOL01-00a `J1` rail as an input to the power path;
 it does not assume or add a separate USB-C charge connector.
 
+[SCHEMATIC_PROPOSAL.md](SCHEMATIC_PROPOSAL.md) is the component-level starting
+capture, including the on-board 2.54 mm motor headers.
+
+[STACKUP_AND_LAYOUT.md](STACKUP_AND_LAYOUT.md) establishes the four-layer
+layout roles and provisional KiCad net classes for the power and motor paths.
+
+[BOM.md](BOM.md) is the procurement-planning bill of materials.  It deliberately
+keeps the current-dependent power and motor-protection selections unapproved.
+
 This imported baseboard is not a Henry fabrication release.  Do not generate
 Gerbers, order boards, or change source provenance until the schematic has
 been reviewed in KiCad and its ERC/DRC evidence recorded.
