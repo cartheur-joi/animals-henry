@@ -1,0 +1,80 @@
+digraph aeon_compiler_layout {
+  graph [
+    rankdir=LR,
+    bgcolor="transparent",
+    fontname="Helvetica",
+    fontsize=16,
+    labelloc="t",
+    label="Henry AEON compiler and VOL00/polyForth layout",
+    pad=0.3,
+    nodesep=0.45,
+    ranksep=0.85
+  ];
+  node [
+    shape=box,
+    style="rounded,filled",
+    fontname="Helvetica",
+    fontsize=11,
+    margin="0.16,0.10",
+    color="#4b5563",
+    fillcolor="#f8fafc"
+  ];
+  edge [fontname="Helvetica", fontsize=10, color="#4b5563", arrowsize=0.75];
+
+  subgraph cluster_oracle {
+    label="Behavioural oracle";
+    color="#60a5fa";
+    style="rounded";
+    CF [label="Compact Framework\nAEON baseline", fillcolor="#dbeafe"];
+    XML [label="Versioned AEON\nXML corpus", fillcolor="#dbeafe"];
+    Traces [label="Existing\ngolden traces", fillcolor="#dbeafe"];
+    CF -> XML;
+    CF -> Traces;
+  }
+
+  subgraph cluster_desktop {
+    label="Development desktop";
+    color="#a78bfa";
+    style="rounded";
+    Compiler [label="Offline AEON\ncompiler", fillcolor="#ede9fe"];
+    Reference [label="Reference image\nmatcher", fillcolor="#ede9fe"];
+    Pocket [label="Optional PocketSphinx\ntext source", fillcolor="#ede9fe"];
+  }
+
+  subgraph cluster_output {
+    label="output/aeon-compiler/";
+    color="#34d399";
+    style="rounded";
+    Image [label="henry-aeon.bin", fillcolor="#d1fae5"];
+    Manifest [label="Manifest and\nsource map", fillcolor="#d1fae5"];
+    Report [label="Corpus and\ncompatibility reports", fillcolor="#d1fae5"];
+  }
+
+  subgraph cluster_vol00 {
+    label="VOL00-01b / polyForth";
+    color="#f59e0b";
+    style="rounded";
+    Boot [label="Image header\nvalidation and boot", fillcolor="#fef3c7"];
+    Matcher [label="Bounded packed-trie\nmatcher", fillcolor="#fef3c7"];
+    State [label="Mutable dialogue state\ntopic, predicates, last reply", fillcolor="#fef3c7"];
+    Template [label="Later template\ninterpreter", fillcolor="#fef3c7"];
+    Safety [label="Independent motor\nsafety and watchdog", fillcolor="#fee2e2", color="#dc2626"];
+    Boot -> Matcher;
+    Matcher -> State [dir=both];
+    Matcher -> Template;
+    Template -> State;
+    Safety -> Matcher [style=dashed, label=" isolated from ", color="#dc2626", fontcolor="#dc2626", arrowhead=none];
+  }
+
+  XML -> Compiler;
+  Traces -> Compiler;
+  Compiler -> Image;
+  Compiler -> Manifest;
+  Compiler -> Report;
+  Image -> Reference;
+  Traces -> Reference;
+  Image -> Boot;
+  Pocket -> Matcher [label=" IN sequence text "];
+  Matcher -> Pocket [label=" OUT template ID or text "];
+  Reference -> Matcher [label=" template-ID comparison "];
+}

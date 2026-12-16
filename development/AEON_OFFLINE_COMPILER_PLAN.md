@@ -10,6 +10,62 @@ runtime. It is run on a development computer, never on the deployed Henry.
 The Compact Framework application remains the behavioural oracle; existing
 golden traces are the acceptance tests.
 
+## Layout
+
+![Rendered AEON compiler and VOL00 runtime layout](../output/aeon-compiler/aeon-compiler-layout.svg)
+
+The editable Mermaid source follows. The rendered SVG above is included for
+Markdown previews that do not support Mermaid blocks.
+
+```mermaid
+flowchart LR
+    subgraph oracle[Behavioural oracle]
+        CF[Compact Framework AEON baseline]
+        XML[Versioned AEON XML corpus]
+        Traces[Existing golden traces]
+        CF --> XML
+        CF --> Traces
+    end
+
+    subgraph desktop[Development desktop]
+        Compiler[Offline AEON compiler]
+        Reference[Reference image matcher]
+        Pocket[Optional PocketSphinx text source]
+    end
+
+    subgraph generated[Dedicated generated-output root]
+        Image[henry-aeon.bin]
+        Manifest[Manifest and source map]
+        Report[Corpus and compatibility reports]
+    end
+
+    XML --> Compiler
+    Traces --> Compiler
+    Compiler --> Image
+    Compiler --> Manifest
+    Compiler --> Report
+    Image --> Reference
+    Traces --> Reference
+
+    subgraph vol00[VOL00-01b / polyForth]
+        Boot[Image header validation and boot]
+        Matcher[Bounded packed-trie matcher]
+        State[Mutable dialogue state\ntopic, predicates, last reply]
+        Template[Later template interpreter]
+        Safety[Independent motor safety and watchdog]
+        Boot --> Matcher
+        Image --> Boot
+        State <--> Matcher
+        Matcher --> Template
+        Template --> State
+    end
+
+    Pocket -->|IN sequence text| Matcher
+    Matcher -->|OUT sequence template ID or text| Pocket
+    Reference -->|template-ID comparison| Matcher
+    Safety -. isolated from .-> Matcher
+```
+
 ## Boundary
 
 The AEON runtime accepts text and produces text. Voice recognition is outside
